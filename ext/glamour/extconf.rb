@@ -51,6 +51,11 @@ case RbConfig::CONFIG["host_os"]
 when /darwin/
   $LDFLAGS << " -Wl,-load_hidden,#{go_lib_path}"
   $LDFLAGS << " -Wl,-exported_symbol,_Init_glamour"
+  # Development and preview Rubies (RUBY_PATCHLEVEL == -1) define
+  # ruby_abi_version in every extension through ruby/internal/abi.h and refuse
+  # to load one that does not export it. Release Rubies do not define it, and
+  # the linker skips the missing symbol there.
+  $LDFLAGS << " -Wl,-exported_symbol,_ruby_abi_version"
   $LDFLAGS << " -framework CoreFoundation -framework Security -framework SystemConfiguration"
   $LDFLAGS << " -lresolv"
 when /linux/
