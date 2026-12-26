@@ -18,7 +18,7 @@ jobs:
           - '3.3'
           - '3.4'
           - '4.0'
-          - '4.1.0-preview2'
+          - '4.1'
 
     steps:
       - name: Checkout
@@ -28,7 +28,6 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
-          bundler: ${{ matrix.ruby == '4.1.0-preview2' && 'default' || 'Gemfile.lock' }}
           bundler-cache: true
 
       - name: Set up Go

@@ -41,7 +41,7 @@ begin
     "x86_64-linux-musl" => { goos: "linux", goarch: "amd64", cc: "gcc" }
   }.freeze
 
-  RCD_NATIVE_RUBY = "4.1.0-preview2"
+  RCD_NATIVE_RUBY = "4.1.0"
 
   def go_version
     go_mod = File.read("go/go.mod")
