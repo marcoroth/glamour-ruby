@@ -44,13 +44,8 @@ end
 
 go_lib_path = File.join(go_lib_dir, "libglamour.a")
 
-# Development and preview Rubies define ruby_abi_version in every extension
-# (ruby/internal/abi.h, guarded by RUBY_DLN_CHECK_ABI) and refuse to load one
-# that does not export it. Release Rubies do not define it, and Apple's linker
-# fails on an exported symbol that does not exist, so only export it when the
-# headers define it. Checked before $LDFLAGS restricts the exported symbols,
-# which would make the mkmf test program fail to link.
-export_ruby_abi_version = have_macro("RUBY_DLN_CHECK_ABI", "ruby.h")
+# Preview Rubies look up `ruby_abi_version` in every extension they load.
+ruby_abi_check = have_macro("RUBY_ABI_VERSION", "ruby.h")
 
 $LDFLAGS << " -L#{go_lib_dir}"
 $INCFLAGS << " -I#{go_lib_dir}"
@@ -59,7 +54,7 @@ case RbConfig::CONFIG["host_os"]
 when /darwin/
   $LDFLAGS << " -Wl,-load_hidden,#{go_lib_path}"
   $LDFLAGS << " -Wl,-exported_symbol,_Init_glamour"
-  $LDFLAGS << " -Wl,-exported_symbol,_ruby_abi_version" if export_ruby_abi_version
+  $LDFLAGS << " -Wl,-exported_symbol,_ruby_abi_version" if ruby_abi_check
   $LDFLAGS << " -framework CoreFoundation -framework Security -framework SystemConfiguration"
   $LDFLAGS << " -lresolv"
 when /linux/
