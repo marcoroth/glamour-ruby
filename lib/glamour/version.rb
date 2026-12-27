@@ -3,5 +3,5 @@
 # rbs_inline: enabled
 
 module Glamour
-  VERSION = "0.2.2" #: String
+  VERSION = "0.3.0" #: String
 end
