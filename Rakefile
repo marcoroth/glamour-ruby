@@ -45,7 +45,7 @@ begin
 
   def go_version
     go_mod = File.read("go/go.mod")
-    go_mod[/^toolchain go(\d+\.\d+(?:\.\d+)?)/, 1] || go_mod[/^go (\d+\.\d+\.\d+)/, 1] || go_mod[/^go (\d+\.\d+)/, 1]
+    go_mod[/^go (\d+\.\d+\.\d+)/, 1] || go_mod[/^go (\d+\.\d+)/, 1]
   end
 
   def detect_go_platform
@@ -127,8 +127,8 @@ begin
         env = GO_PLATFORMS[platform]
 
         build_script = <<~BASH
-          case "$(uname -m)" in aarch64|arm64) GO_HOST_ARCH=arm64 ;; *) GO_HOST_ARCH=amd64 ;; esac && \
-          curl -sSL https://go.dev/dl/go#{go_version}.linux-$GO_HOST_ARCH.tar.gz -o /tmp/go.tar.gz && \
+          case "$(uname -m)" in aarch64|arm64) GO_ARCH=arm64 ;; *) GO_ARCH=amd64 ;; esac && \
+          curl -sSL https://go.dev/dl/go#{go_version}.linux-$GO_ARCH.tar.gz -o /tmp/go.tar.gz && \
           sudo tar -C /usr/local -xzf /tmp/go.tar.gz && \
           rm /tmp/go.tar.gz && \
           export PATH=$PATH:/usr/local/go/bin && \
