@@ -18,9 +18,9 @@ module Glamour
     def self.to_json: (*untyped _args) -> String
 
     # @rbs markdown: String -- the markdown content to render
-    # @rbs width: Integer -- optional word wrap width
+    # @rbs width: Integer? -- word wrap width, 0 disables word wrap
     # @rbs return: String -- rendered output with ANSI escape codes
-    def self.render: (String markdown, ?width: Integer, **untyped options) -> String
+    def self.render: (String markdown, ?width: Integer?, **untyped options) -> String
 
     # @rbs return: true
     def self.glamour_style?: () -> true

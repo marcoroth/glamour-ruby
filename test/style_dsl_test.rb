@@ -120,7 +120,7 @@ module Glamour
     it "renders with word wrap by default" do
       long_text = "This is a very very long paragraph" * 10
       klass = Class.new(Glamour::Style)
-      result = klass.render(long_text, width: 40)
+      result = klass.render(long_text)
       assert_operator result.strip.lines.reject(&:empty?).length, :>, 1
     end
 

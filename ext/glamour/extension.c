@@ -17,7 +17,7 @@ VALUE cRenderer;
  *
  * @param markdown [String] The markdown content to render
  * @param style [String] Style name: "auto", "dark", "light", "notty", "dracula"
- * @param width [Integer] Optional word wrap width
+ * @param width [Integer, nil] Word wrap width, 0 disables word wrap
  * @param emoji [Boolean] Enable emoji rendering
  * @param preserve_newlines [Boolean] Preserve newlines in output
  * @param base_url [String] Base URL for relative links
@@ -118,7 +118,7 @@ static VALUE glamour_render_rb(int argc, VALUE *argv, VALUE self) {
  *
  * @param markdown [String] The markdown content to render
  * @param json_style [String] JSON style definition
- * @param width [Integer] Optional word wrap width
+ * @param width [Integer, nil] Word wrap width, 0 disables word wrap
  * @return [String] Rendered output with ANSI escape codes
  */
 static VALUE glamour_render_with_json_rb(int argc, VALUE *argv, VALUE self) {

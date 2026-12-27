@@ -13,7 +13,7 @@ module Glamour
     alias original_initialize initialize
 
     # @rbs style: String | singleton(Glamour::Style) -- style name or Style subclass
-    # @rbs width: Integer -- optional word wrap width
+    # @rbs width: Integer? -- word wrap width, 0 disables word wrap
     # @rbs emoji: bool -- whether to render emoji
     # @rbs preserve_newlines: bool -- whether to preserve newlines
     # @rbs base_url: String? -- base URL for relative links
