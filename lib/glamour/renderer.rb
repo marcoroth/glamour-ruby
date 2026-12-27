@@ -13,7 +13,7 @@ module Glamour
     alias original_initialize initialize
 
     # @rbs style: String | singleton(Glamour::Style) -- style name or Style subclass
-    # @rbs width: Integer -- optional word wrap width
+    # @rbs width: Integer? -- word wrap width, 0 disables word wrap
     # @rbs emoji: bool -- whether to render emoji
     # @rbs preserve_newlines: bool -- whether to preserve newlines
     # @rbs base_url: String? -- base URL for relative links
@@ -21,7 +21,7 @@ module Glamour
     # @rbs json_style: String? -- JSON style definition
     # @rbs style_hash: Hash[Symbol, untyped]? -- style definition hash
     # @rbs return: void
-    def initialize(style: "auto", width: 0, emoji: false, preserve_newlines: false, base_url: nil,
+    def initialize(style: "auto", width: nil, emoji: false, preserve_newlines: false, base_url: nil,
                    color_profile: :auto, json_style: nil, style_hash: nil)
       actual_style = style
       actual_json_style = json_style

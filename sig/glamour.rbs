@@ -5,15 +5,15 @@ module Glamour
 
   # @rbs markdown: String -- the markdown content to render
   # @rbs style: String | singleton(Glamour::Style) -- style name or Style subclass
-  # @rbs width: Integer -- optional word wrap width
+  # @rbs width: Integer? -- word wrap width, 0 disables word wrap
   # @rbs return: String -- rendered output with ANSI escape codes
-  def self.render: (String markdown, ?style: String | singleton(Glamour::Style), ?width: Integer, **untyped options) -> String
+  def self.render: (String markdown, ?style: String | singleton(Glamour::Style), ?width: Integer?, **untyped options) -> String
 
   # @rbs markdown: String -- the markdown content to render
   # @rbs style: Hash[Symbol, untyped] | String | singleton(Glamour::Style) -- style definition
-  # @rbs width: Integer -- optional word wrap width
+  # @rbs width: Integer? -- word wrap width, 0 disables word wrap
   # @rbs return: String -- rendered output with ANSI escape codes
-  def self.render_with_style: (String markdown, Hash[Symbol, untyped] | String | singleton(Glamour::Style) style, ?width: Integer) -> String
+  def self.render_with_style: (String markdown, Hash[Symbol, untyped] | String | singleton(Glamour::Style) style, ?width: Integer?) -> String
 
   # @rbs style: untyped
   # @rbs return: bool
@@ -25,7 +25,7 @@ module Glamour
 
   # @rbs markdown: String -- the markdown content to render
   # @rbs style_class: singleton(Glamour::Style) -- the Style subclass
-  # @rbs width: Integer -- optional word wrap width
+  # @rbs width: Integer? -- word wrap width, 0 disables word wrap
   # @rbs return: String -- rendered output with ANSI escape codes
-  private def self.render_with_style_class: (String markdown, singleton(Glamour::Style) style_class, ?width: Integer, **untyped _options) -> String
+  private def self.render_with_style_class: (String markdown, singleton(Glamour::Style) style_class, ?width: Integer?, **untyped _options) -> String
 end

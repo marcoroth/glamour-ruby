@@ -51,12 +51,18 @@ puts Glamour.render("# Hello", style: "notty")
 puts Glamour.render(long_markdown, width: 80)
 ```
 
+**Render without word wrap:**
+
+```ruby
+puts Glamour.render(long_markdown, width: 0)
+```
+
 ### Render Options
 
 | Option | Description |
 |--------|-------------|
 | `style` | `"auto"`, `"dark"`, `"light"`, `"notty"`, `"dracula"` |
-| `width` | Word wrap width |
+| `width` | Word wrap width, `0` disables word wrap (default: `80`) |
 | `emoji` | Enable emoji rendering (`:wave:` → 👋) |
 | `preserve_newlines` | Preserve newlines in output |
 | `base_url` | Base URL for relative links |
